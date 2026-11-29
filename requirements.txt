@@ -1,0 +1,35 @@
+# VM-UNet 依赖包列表
+# 安装方式: pip install -r requirements.txt
+
+# === 核心深度学习框架 ===
+# GPU 版本请根据 CUDA 版本从 https://pytorch.org/get-started/locally/ 安装
+# 例如 CUDA 11.8: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# CPU 版本: pip install torch torchvision
+torch>=2.0.0
+torchvision>=0.15.0
+
+# === 模型相关 ===
+timm>=0.9.0          # VM-UNet 的 DropPath, trunc_normal_ 等
+einops>=0.6.0        # 张量重排
+
+# === Mamba 架构 (仅 GPU 需要，CPU 会自动降级) ===
+# mamba_ssm          # 需要 CUDA，安装方式: pip install mamba-ssm
+# causal_conv1d      # 需要 CUDA，安装方式: pip install causal-conv1d
+
+# === 数据处理 ===
+numpy>=1.24.0
+scipy>=1.10.0
+Pillow>=9.0.0
+scikit-learn>=1.2.0
+
+# === 训练工具 ===
+tensorboardX>=2.6.0
+tqdm>=4.65.0
+thop>=0.1.1          # 可选，用于计算 FLOPs
+
+# === 可视化 ===
+matplotlib>=3.7.0
+
+# === 以下仅 Synapse 数据集需要 (DRIVE/Kvasir-SEG 不需要) ===
+# SimpleITK
+# medpy
